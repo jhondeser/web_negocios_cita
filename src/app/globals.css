@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Misma línea que web_arquitecto, fotografo filmaker y web_restaurantes:
+   etiquetas en mayúsculas espaciadas, numeración, grano, revelado al hacer scroll.
+   La diferencia: la paleta y las fuentes NO están aquí, vienen de config/negocio.ts
+   como variables CSS (--c-*), así que cambiar de negocio no toca este archivo.
+   `@theme inline` hace que bg-acento, text-texto/60, etc. lean esas variables. */
+@theme inline {
+  --color-fondo: var(--c-fondo);
+  --color-superficie: var(--c-superficie);
+  --color-texto: var(--c-texto);
+  --color-acento: var(--c-acento);
+  --color-sobre-acento: var(--c-sobre-acento);
+
+  --font-sans: var(--c-font-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-titulos: var(--c-font-titulos), var(--c-font-texto), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-marca: var(--c-radio);
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Que las anclas no queden bajo la cabecera fija */
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-fondo);
+  color: var(--c-texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  /* Hueco para la barra inferior fija + zona segura del iPhone */
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  body { padding-bottom: 0; }
+}
+
+::selection {
+  background: var(--c-acento);
+  color: var(--c-sobre-acento);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-acento);
+  outline-offset: 3px;
+}
+
+@layer components {
+/* Títulos de la marca: fuente, peso y mayúsculas configurables */
+.titulo {
+  font-family: var(--font-titulos);
+  font-weight: var(--c-peso-titulos, 400);
+  text-transform: var(--c-mayus, none);
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Etiqueta numerada de sección: "01 — Servicios" */
+.etiqueta {
+  font-size: 0.6875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-acento);
+}
+}
+
+@layer components {
+/* Revelado al hacer scroll (lo activa <Reveal />) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Grano sutil (fijo, sin coste de repintado) */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+/* Carruseles: scroll horizontal nativo con imán, sin barra visible */
+.carrusel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+
+/* Hoja inferior (reserva) y lightbox: <dialog> nativo */
+dialog { color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog.hoja {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 92svh;
+  padding: 0;
+  border: 0;
+  background: var(--c-superficie);
+}
+dialog.hoja[open] { animation: subir 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (min-width: 640px) {
+  dialog.hoja { margin: auto; }
+}
+@keyframes subir {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+/* Bloquea el scroll de fondo con un diálogo abierto */
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Selector de niveles de la demo: oculta lo que no entra en el nivel elegido */
+[data-nivel="presencia"] [data-min-nivel="escaparate"],
+[data-nivel="presencia"] [data-min-nivel="autonomo"],
+[data-nivel="escaparate"] [data-min-nivel="autonomo"] {
+  display: none;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* Numeración automática de secciones (01, 02…): las ocultas por el nivel no cuentan */
+main { counter-reset: seccion; }
+.seccion { counter-increment: seccion; }
+.num::before { content: counter(seccion, decimal-leading-zero) " — "; }
