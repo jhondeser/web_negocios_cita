@@ -7,6 +7,7 @@ import type { Negocio } from '../tipos';
  */
 export const NEGOCIO: Negocio = {
   sector: 'fisio',
+  idiomas: ['es'],
   nivel: 'autonomo',
   secciones: { resenas: false },
   demo: { activo: true },

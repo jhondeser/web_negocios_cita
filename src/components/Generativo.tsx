@@ -1,12 +1,14 @@
 import { SECTORES } from '@config/sectores';
 import { NEGOCIO } from '@config/negocio';
+import type { Idioma } from '@config/tipos';
+import { textos } from '@/lib/textos';
 
 /**
  * Visual generativo con los colores de la marca, mientras no hay fotos (misma idea que el fuego
  * de la web del restaurante). El motivo cambia con el sector. SVG puro: ~1 KB, sin peticiones.
  * El texto alternativo de la foto se muestra pequeño: así sabes qué foto va en cada hueco.
  */
-export default function Generativo({ semilla = 0, etiqueta, grande = false }: { semilla?: number; etiqueta?: string; grande?: boolean }) {
+export default function Generativo({ semilla = 0, etiqueta, l = 'es', grande = false }: { semilla?: number; etiqueta?: string; l?: Idioma; grande?: boolean }) {
   const motivo = SECTORES[NEGOCIO.sector].motivo;
   const id = `g${semilla}`;
   const giro = (semilla * 37) % 360;
@@ -32,7 +34,7 @@ export default function Generativo({ semilla = 0, etiqueta, grande = false }: { 
       </svg>
       {etiqueta && (
         <span className={`absolute left-3 ${grande ? 'top-20' : 'bottom-3'} right-3 text-[10px] uppercase tracking-[0.2em] text-texto/45 leading-snug`}>
-          Foto · {etiqueta}
+          {textos(l).foto} · {etiqueta}
         </span>
       )}
     </div>

@@ -61,11 +61,12 @@ export default function SelectorNivel() {
         onClick={() => setAbierto((v) => !v)}
         aria-expanded={abierto}
         aria-controls="selector-nivel"
-        className="min-h-11 inline-flex items-center gap-1.5 px-2.5 rounded-marca border border-acento/60 bg-fondo/70 backdrop-blur text-[10px] uppercase tracking-[0.14em] text-acento"
+        className="min-h-11 min-w-11 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-marca border border-acento/60 bg-fondo/70 backdrop-blur text-[10px] uppercase tracking-[0.14em] text-acento"
       >
         <Icono n="capas" className="w-4 h-4" />
         <span className="sr-only">Nivel de la demo: </span>
-        {actual.nombre}
+        {/* En móvil solo el icono: el nombre del negocio necesita el sitio. Al abrirlo se ve el nivel. */}
+        <span className="max-sm:sr-only">{actual.nombre}</span>
       </button>
       {abierto && (
         <div id="selector-nivel" className="absolute right-0 top-full mt-2 w-[min(19rem,calc(100vw-1.5rem))] bg-superficie border border-texto/15 rounded-marca shadow-2xl p-2">

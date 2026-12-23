@@ -7,6 +7,7 @@ import type { Negocio } from '../tipos';
  */
 export const NEGOCIO: Negocio = {
   sector: 'unas',
+  idiomas: ['es'],
   nivel: 'presencia',
   demo: { activo: true },
   url: 'https://estudio-lila.vercel.app',

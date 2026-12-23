@@ -19,6 +19,8 @@ import type { Negocio } from './tipos';
  */
 export const NEGOCIO: Negocio = {
   sector: 'barberia',
+  // Benimaclet está junto a las universidades: muchos Erasmus. ['es'] = solo español, sin botón.
+  idiomas: ['es', 'en'],
   nivel: 'escaparate',
   secciones: {
     // equipo: false,   // descomenta para quitar una sección aunque el nivel la incluya
@@ -28,9 +30,14 @@ export const NEGOCIO: Negocio = {
   url: 'https://navaja-club.vercel.app',
 
   nombre: 'Navaja Club',
-  eslogan: { linea: 'Corte limpio,', acento: 'barba en su sitio.' },
-  descripcion:
-    'Barbería en Benimaclet, Valencia. Degradados, cortes clásicos y afeitado a navaja con toalla caliente. Reserva tu cita en un minuto.',
+  eslogan: {
+    linea: { es: 'Corte limpio,', en: 'Sharp cuts,' },
+    acento: { es: 'barba en su sitio.', en: 'beards on point.' },
+  },
+  descripcion: {
+    es: 'Barbería en Benimaclet, Valencia. Degradados, cortes clásicos y afeitado a navaja con toalla caliente. Reserva tu cita en un minuto.',
+    en: 'Barbershop in Benimaclet, Valencia. Fades, classic cuts and hot-towel straight-razor shaves. Book your appointment in a minute.',
+  },
   // logo: { src: '/negocio/logo.svg', ancho: 120, alto: 40 },
 
   tema: {
@@ -49,40 +56,41 @@ export const NEGOCIO: Negocio = {
   hero: {
     foto: {
       src: '/negocio/hero.jpg',
-      alt: 'Barbero haciendo un degradado con máquina en el sillón de Navaja Club',
+      alt: { es: 'Barbero haciendo un degradado con máquina en el sillón de Navaja Club', en: 'Barber doing a clipper fade in the chair at Navaja Club' },
       // En móvil solo se ve una franja vertical: 68 % deja dentro al barbero y la nuca del cliente
       posicion: '78% center',
     },
   },
 
-  aviso: '', // p. ej. 'Del 24 al 26 de diciembre abrimos solo por la mañana'
+  aviso: '', // p. ej. { es: 'Del 24 al 26 de diciembre solo por la mañana', en: '24–26 December: mornings only' }
 
+  // Textos traducibles: string (igual en todos los idiomas) o { es, en }. Sin `en`, se usa el español.
   servicios: [
-    { categoria: 'Cortes', nombre: 'Corte de pelo', descripcion: 'Tijera o máquina, lavado y peinado.', precio: 16, duracion: 30 },
-    { categoria: 'Cortes', nombre: 'Degradado / skin fade', descripcion: 'Fade a cero con acabado a navaja.', precio: 18, duracion: 40 },
-    { categoria: 'Cortes', nombre: 'Corte infantil', descripcion: 'Hasta 12 años.', precio: 13, duracion: 25 },
-    { categoria: 'Cortes', nombre: 'Rapado', descripcion: 'Un solo número a máquina.', precio: 11, duracion: 20 },
-    { categoria: 'Barba', nombre: 'Arreglo de barba', descripcion: 'Perfilado y contornos a navaja.', precio: 12, duracion: 20 },
-    { categoria: 'Barba', nombre: 'Afeitado clásico', descripcion: 'Toalla caliente, navaja y aftershave.', precio: 18, duracion: 30 },
-    { categoria: 'Combos', nombre: 'Corte + barba', descripcion: 'El más pedido: todo en una visita.', precio: 24, duracion: 45, destacado: true },
-    { categoria: 'Combos', nombre: 'Padre e hijo', descripcion: 'Dos cortes seguidos.', precio: 27, duracion: 55 },
-    { categoria: 'Extras', nombre: 'Diseño / dibujo', descripcion: 'Líneas y dibujos a máquina.', precio: 5, desde: true, duracion: 10 },
-    { categoria: 'Extras', nombre: 'Color de barba', precio: 15, duracion: 20 },
+    { categoria: { es: 'Cortes', en: 'Haircuts' }, nombre: { es: 'Corte de pelo', en: 'Haircut' }, descripcion: { es: 'Tijera o máquina, lavado y peinado.', en: 'Scissors or clippers, wash and style.' }, precio: 16, duracion: 30 },
+    { categoria: { es: 'Cortes', en: 'Haircuts' }, nombre: { es: 'Degradado / skin fade', en: 'Skin fade' }, descripcion: { es: 'Fade a cero con acabado a navaja.', en: 'Fade down to the skin, razor finish.' }, precio: 18, duracion: 40 },
+    { categoria: { es: 'Cortes', en: 'Haircuts' }, nombre: { es: 'Corte infantil', en: "Kids' haircut" }, descripcion: { es: 'Hasta 12 años.', en: 'Up to 12 years old.' }, precio: 13, duracion: 25 },
+    { categoria: { es: 'Cortes', en: 'Haircuts' }, nombre: { es: 'Rapado', en: 'Buzz cut' }, descripcion: { es: 'Un solo número a máquina.', en: 'One clipper guard all over.' }, precio: 11, duracion: 20 },
+    { categoria: { es: 'Barba', en: 'Beard' }, nombre: { es: 'Arreglo de barba', en: 'Beard trim' }, descripcion: { es: 'Perfilado y contornos a navaja.', en: 'Shaped and lined up with a razor.' }, precio: 12, duracion: 20 },
+    { categoria: { es: 'Barba', en: 'Beard' }, nombre: { es: 'Afeitado clásico', en: 'Classic shave' }, descripcion: { es: 'Toalla caliente, navaja y aftershave.', en: 'Hot towel, straight razor and aftershave.' }, precio: 18, duracion: 30 },
+    { categoria: { es: 'Combos', en: 'Combos' }, nombre: { es: 'Corte + barba', en: 'Haircut + beard' }, descripcion: { es: 'El más pedido: todo en una visita.', en: 'Our favourite: everything in one visit.' }, precio: 24, duracion: 45, destacado: true },
+    { categoria: { es: 'Combos', en: 'Combos' }, nombre: { es: 'Padre e hijo', en: 'Father & son' }, descripcion: { es: 'Dos cortes seguidos.', en: 'Two haircuts back to back.' }, precio: 27, duracion: 55 },
+    { categoria: 'Extras', nombre: { es: 'Diseño / dibujo', en: 'Hair design' }, descripcion: { es: 'Líneas y dibujos a máquina.', en: 'Lines and patterns with clippers.' }, precio: 5, desde: true, duracion: 10 },
+    { categoria: 'Extras', nombre: { es: 'Color de barba', en: 'Beard colour' }, precio: 15, duracion: 20 },
   ],
 
   galeria: [
-    { alt: 'Degradado medio con raya marcada' },
-    { alt: 'Barba perfilada a navaja' },
-    { alt: 'Corte clásico con tijera y peinado hacia atrás' },
-    { alt: 'Skin fade con diseño lateral' },
-    { alt: 'Afeitado con toalla caliente' },
-    { alt: 'El local: tres sillones y espejo de época' },
+    { alt: { es: 'Degradado medio con raya marcada', en: 'Mid fade with a hard part' } },
+    { alt: { es: 'Barba perfilada a navaja', en: 'Razor-lined beard' } },
+    { alt: { es: 'Corte clásico con tijera y peinado hacia atrás', en: 'Classic scissor cut, slicked back' } },
+    { alt: { es: 'Skin fade con diseño lateral', en: 'Skin fade with a side design' } },
+    { alt: { es: 'Afeitado con toalla caliente', en: 'Hot towel shave' } },
+    { alt: { es: 'El local: tres sillones y espejo de época', en: 'The shop: three chairs and a vintage mirror' } },
   ],
 
   equipo: [
-    { nombre: 'Dani', especialidad: 'Degradados y skin fade', foto: { alt: 'Retrato de Dani, barbero' } },
-    { nombre: 'Lucía', especialidad: 'Tijera y cortes clásicos', foto: { alt: 'Retrato de Lucía, barbera' } },
-    { nombre: 'Omar', especialidad: 'Barba y afeitado a navaja', foto: { alt: 'Retrato de Omar, barbero' } },
+    { nombre: 'Dani', especialidad: { es: 'Degradados y skin fade', en: 'Fades and skin fades' }, foto: { alt: { es: 'Retrato de Dani, barbero', en: 'Portrait of Dani, barber' } } },
+    { nombre: 'Lucía', especialidad: { es: 'Tijera y cortes clásicos', en: 'Scissor work and classic cuts' }, foto: { alt: { es: 'Retrato de Lucía, barbera', en: 'Portrait of Lucía, barber' } } },
+    { nombre: 'Omar', especialidad: { es: 'Barba y afeitado a navaja', en: 'Beards and straight-razor shaves' }, foto: { alt: { es: 'Retrato de Omar, barbero', en: 'Portrait of Omar, barber' } } },
   ],
 
   resenas: {
@@ -119,7 +127,7 @@ export const NEGOCIO: Negocio = {
     pais: 'ES',
     lat: 39.4857,
     lng: -0.3601,
-    comoLlegar: 'Metro Benimaclet · 4 min a pie',
+    comoLlegar: { es: 'Metro Benimaclet · 4 min a pie', en: 'Benimaclet metro · 4 min walk' },
   },
 
   contacto: {
@@ -144,6 +152,7 @@ export const NEGOCIO: Negocio = {
       'afeitado navaja Valencia',
       'arreglo de barba Valencia',
     ],
+    palabrasClaveEn: ['barber Valencia', 'barbershop Benimaclet', 'skin fade Valencia', 'beard trim Valencia'],
     rangoPrecio: '€',
   },
 

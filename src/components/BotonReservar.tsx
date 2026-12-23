@@ -2,7 +2,8 @@
 
 import { NEGOCIO } from '@config/negocio';
 
-export type DetalleReserva = { servicio?: string; profesional?: string };
+/** servicio = índice en NEGOCIO.servicios (independiente del idioma) */
+export type DetalleReserva = { servicio?: number; profesional?: string };
 export const EVENTO_RESERVA = 'abrir-reserva';
 
 /** Abre la hoja de reserva (WhatsApp o reserva incrustada) desde cualquier parte de la página. */

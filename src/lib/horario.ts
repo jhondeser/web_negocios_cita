@@ -1,10 +1,10 @@
 import { NEGOCIO } from '@config/negocio';
-import type { Tramo } from '@config/tipos';
+import type { Idioma, Tramo } from '@config/tipos';
+import { textos } from './textos';
 
 /** Orden de la semana para mostrar el horario (empieza en lunes) */
 export const SEMANA = [1, 2, 3, 4, 5, 6, 0] as const;
-export const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+export const dias = (l: Idioma) => textos(l).horario.dias;
 
 const aMin = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);
@@ -40,8 +40,8 @@ export function ahoraLocal(fecha = new Date()) {
 const cerradoPuntual = (iso: string) => (NEGOCIO.cierres ?? []).includes(iso);
 const diaEn = (fecha: Date, offset: number) => ahoraLocal(new Date(fecha.getTime() + offset * 86_400_000));
 
-export function textoTramos(tramos: Tramo[]) {
-  if (!tramos.length) return 'Cerrado';
+export function textoTramos(tramos: Tramo[], l: Idioma) {
+  if (!tramos.length) return textos(l).horario.cerrado;
   return tramos.map((t) => `${hora(t.abre)} – ${hora(t.cierra)}`).join(' · ');
 }
 
@@ -49,35 +49,34 @@ export function tramosDelDia(dia: number) {
   return tramosDe(dia);
 }
 
-/** "Abierto · hasta las 20:30" / "Cerrado · abre mañana a las 9:30" */
-export function estadoAbierto(fecha = new Date()): { abierto: boolean; texto: string } {
+/** "Abierto hasta las 20:30" / "Cerrado · abre mañana a las 9:30" */
+export function estadoAbierto(l: Idioma, fecha = new Date()): { abierto: boolean; texto: string } {
+  const t = textos(l).horario;
   const hoy = ahoraLocal(fecha);
   const tramosHoy = cerradoPuntual(hoy.iso) ? [] : tramosDe(hoy.dia);
-  const actual = tramosHoy.find((t) => hoy.minutos >= aMin(t.abre) && hoy.minutos < aMin(t.cierra));
+  const actual = tramosHoy.find((x) => hoy.minutos >= aMin(x.abre) && hoy.minutos < aMin(x.cierra));
   if (actual) {
     const quedan = aMin(actual.cierra) - hoy.minutos;
-    return { abierto: true, texto: quedan <= 30 ? `Cierra en ${quedan} min` : `Abierto hasta las ${hora(actual.cierra)}` };
+    return { abierto: true, texto: quedan <= 30 ? t.cierraEn(quedan) : t.abiertoHasta(hora(actual.cierra)) };
   }
-  const luego = tramosHoy.find((t) => aMin(t.abre) > hoy.minutos);
-  if (luego) return { abierto: false, texto: `Cerrado · abre hoy a las ${hora(luego.abre)}` };
+  const luego = tramosHoy.find((x) => aMin(x.abre) > hoy.minutos);
+  if (luego) return { abierto: false, texto: t.abreHoy(hora(luego.abre)) };
 
   for (let i = 1; i <= 14; i++) {
     const d = diaEn(fecha, i);
     if (cerradoPuntual(d.iso)) continue;
     const primero = tramosDe(d.dia)[0];
-    if (primero) {
-      const cuando = i === 1 ? 'mañana' : `el ${DIAS[d.dia]}`;
-      return { abierto: false, texto: `Cerrado · abre ${cuando} a las ${hora(primero.abre)}` };
-    }
+    if (primero) return { abierto: false, texto: i === 1 ? t.abreManana(hora(primero.abre)) : t.abreEl(t.dias[d.dia], hora(primero.abre)) };
   }
-  return { abierto: false, texto: 'Cerrado temporalmente' };
+  return { abierto: false, texto: t.cerradoTemporal };
 }
 
 export type Franja = 'mañana' | 'tarde';
 export type DiaReservable = { iso: string; etiqueta: string; larga: string; franjas: Franja[] };
 
 /** Próximos días abiertos para la hoja de reserva por WhatsApp (salta cierres y lo que ya pasó hoy). */
-export function proximosDias(cuantos = 7, fecha = new Date()): DiaReservable[] {
+export function proximosDias(l: Idioma, cuantos = 7, fecha = new Date()): DiaReservable[] {
+  const t = textos(l).horario;
   const out: DiaReservable[] = [];
   for (let i = 0; out.length < cuantos && i < 30; i++) {
     const d = diaEn(fecha, i);
@@ -90,8 +89,8 @@ export function proximosDias(cuantos = 7, fecha = new Date()): DiaReservable[] {
     if (tramos.some((t) => aMin(t.abre) < 14 * 60 && Math.max(aMin(t.abre), desde) < 14 * 60)) franjas.push('mañana');
     if (tramos.some((t) => aMin(t.cierra) > 15 * 60)) franjas.push('tarde');
     const fechaCorta = `${d.diaMes}/${d.mes}`;
-    const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${DIAS_CORTOS[d.dia]} ${d.diaMes}`;
-    const larga = i === 0 ? `hoy (${fechaCorta})` : i === 1 ? `mañana (${fechaCorta})` : `el ${DIAS[d.dia]} ${fechaCorta}`;
+    const etiqueta = i === 0 ? t.diaHoy : i === 1 ? t.diaManana : `${t.diasCortos[d.dia]} ${d.diaMes}`;
+    const larga = i === 0 ? t.largaHoy(fechaCorta) : i === 1 ? t.largaManana(fechaCorta) : t.largaDia(t.dias[d.dia], fechaCorta);
     out.push({ iso: d.iso, etiqueta, larga, franjas });
   }
   return out;

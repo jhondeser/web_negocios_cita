@@ -39,6 +39,16 @@ export { NEGOCIO } from './ejemplos/unas';   // o './ejemplos/fisio'
 Si te equivocas en un campo, TypeScript te avisa en el editor (los tipos están en `config/tipos.ts`).
 Si un color no tiene contraste suficiente, `npm run dev` lo avisa en la consola.
 
+### Idiomas (ES / EN)
+
+- `idiomas: ['es', 'en']` muestra el botón de idioma y genera `/es` y `/en`. Con `['es']` no hay botón y la web solo existe en `/es`.
+- `/` redirige al idioma del navegador, como en web_restaurantes. El botón lleva a la misma sección (`#servicios`…) en el otro idioma.
+- **Interfaz** (botones, horario, hoja de reserva, mensaje de WhatsApp, días, precios): se traduce sola. Está en `src/lib/textos.ts`.
+- **Contenido del negocio**: cualquier texto admite `{ es: '…', en: '…' }`. Si falta `en`, sale el español. Así una demo rápida no obliga a traducir nada.
+- **Reseñas**: no se traducen nunca (son citas reales). En inglés se avisa de que están en su idioma original.
+- **Panel `/admin`**: solo en español (es para el dueño).
+- SEO: `hreflang`, `og:locale`, sitemap con las dos versiones y schema.org con `inLanguage`.
+
 ### Fotos de su Instagram
 
 Descárgalas y guárdalas en `public/negocio/` (`hero.jpg`, `g1.jpg`…). Luego escribe `foto: { src: '/negocio/hero.jpg', alt: '…' }`.

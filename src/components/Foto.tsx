@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import type { Foto as TFoto } from '@config/tipos';
+import type { Foto as TFoto, Idioma } from '@config/tipos';
+import { tx } from '@/lib/i18n';
 import Generativo from './Generativo';
 
 /**
@@ -8,6 +9,7 @@ import Generativo from './Generativo';
  */
 export default function Foto({
   foto,
+  l,
   sizes,
   priority = false,
   semilla = 0,
@@ -15,17 +17,18 @@ export default function Foto({
   grande = false,
 }: {
   foto?: TFoto;
+  l: Idioma;
   sizes: string;
   priority?: boolean;
   semilla?: number;
   className?: string;
   grande?: boolean;
 }) {
-  if (!foto?.src) return <Generativo semilla={semilla} etiqueta={foto?.alt} grande={grande} />;
+  if (!foto?.src) return <Generativo semilla={semilla} etiqueta={foto ? tx(foto.alt, l) : undefined} l={l} grande={grande} />;
   return (
     <Image
       src={foto.src}
-      alt={foto.alt}
+      alt={tx(foto.alt, l)}
       fill
       sizes={sizes}
       priority={priority}

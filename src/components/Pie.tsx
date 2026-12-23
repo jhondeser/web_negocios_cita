@@ -1,10 +1,13 @@
 import { NEGOCIO } from '@config/negocio';
-import { SECTORES } from '@config/sectores';
+import type { Idioma } from '@config/tipos';
+import { sectorTx } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
 import { telHref, waHref } from '@/lib/reservas';
 import Marca from './Marca';
 import Icono from './Icono';
 
-export default function Pie() {
+export default function Pie({ l }: { l: Idioma }) {
+  const t = textos(l).pie;
   const c = NEGOCIO.contacto;
   const d = NEGOCIO.direccion;
   const redes = [
@@ -19,14 +22,13 @@ export default function Pie() {
         <div className="min-w-0">
           <Marca />
           <p className="mt-4 text-sm text-texto/60 max-w-xs">
-            {SECTORES[NEGOCIO.sector].etiqueta} en {d.barrio ? `${d.barrio}, ` : ''}
-            {d.ciudad}.
+            {t.lema(sectorTx(l).etiqueta, `${d.barrio ? `${d.barrio}, ` : ''}${d.ciudad}`)}
           </p>
           {redes.length > 0 && (
             <ul className="mt-4 flex gap-1 -ml-3">
               {redes.map((r) => (
                 <li key={r.n}>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="w-11 h-11 grid place-items-center text-texto/75 hover:text-acento" aria-label={`${r.nombre} de ${NEGOCIO.nombre}`}>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="w-11 h-11 grid place-items-center text-texto/75 hover:text-acento" aria-label={t.red(r.nombre, NEGOCIO.nombre)}>
                     <Icono n={r.n} className="w-[22px] h-[22px]" />
                   </a>
                 </li>

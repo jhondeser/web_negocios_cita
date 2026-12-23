@@ -4,11 +4,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { NEGOCIO } from '@config/negocio';
 import type { Servicio, Tramo } from '@config/tipos';
-import { DIAS, SEMANA } from '@/lib/horario';
+import { SEMANA } from '@/lib/horario';
+import { tx } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
 import { duracion } from '@/lib/formato';
 import Icono from '../Icono';
 import Generativo from '../Generativo';
 import EstadoAbierto from '../EstadoAbierto';
+
+/** En la maqueta se edita solo el español (idioma del dueño) */
+type ServicioPanel = Omit<Servicio, 'nombre'> & { nombre: string; visible: boolean };
+const DIAS = textos('es').horario.dias;
 
 type Pestana = 'servicios' | 'horario' | 'galeria' | 'mas';
 type FotoPanel = { id: number; alt: string; url?: string };
@@ -20,16 +26,16 @@ const etq = 'block text-[11px] uppercase tracking-[0.2em] text-texto/55 mb-1.5';
 export default function Panel() {
   const [dentro, setDentro] = useState(false);
   const [pestana, setPestana] = useState<Pestana>('servicios');
-  const [servicios, setServicios] = useState<(Servicio & { visible: boolean })[]>(() => NEGOCIO.servicios.map((s) => ({ ...s, visible: true })));
+  const [servicios, setServicios] = useState<ServicioPanel[]>(() => NEGOCIO.servicios.map((s) => ({ ...s, nombre: tx(s.nombre, 'es'), visible: true })));
   const [horario, setHorario] = useState<Record<number, Tramo[]>>(() => ({ ...NEGOCIO.horario }));
   const [cierres, setCierres] = useState<string[]>(() => [...(NEGOCIO.cierres ?? [])]);
-  const [fotos, setFotos] = useState<FotoPanel[]>(() => NEGOCIO.galeria.map((f, i) => ({ id: i, alt: f.alt, url: f.src })));
+  const [fotos, setFotos] = useState<FotoPanel[]>(() => NEGOCIO.galeria.map((f, i) => ({ id: i, alt: tx(f.alt, 'es'), url: f.src })));
   const [aviso, setAviso] = useState('');
   const [cerradoHoy, setCerradoHoy] = useState(false);
   const [cambios, setCambios] = useState(false);
   const [toast, setToast] = useState('');
   const [confirmar, setConfirmar] = useState<number | null>(null);
-  const [borrado, setBorrado] = useState<{ servicio: Servicio & { visible: boolean }; indice: number } | null>(null);
+  const [borrado, setBorrado] = useState<{ servicio: ServicioPanel; indice: number } | null>(null);
 
   const marcar = () => setCambios(true);
   const eliminar = (i: number) => {

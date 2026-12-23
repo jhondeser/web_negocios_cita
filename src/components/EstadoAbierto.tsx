@@ -2,20 +2,22 @@
 
 import { useSyncExternalStore } from 'react';
 import { estadoAbierto } from '@/lib/horario';
+import { useIdioma } from '@/lib/useIdioma';
 
 // Se recalcula cada 30 s. En el servidor no se pinta (su hora no es la del negocio ni la del cliente).
 const subscribe = (cb: () => void) => {
   const id = window.setInterval(cb, 30_000);
   return () => window.clearInterval(id);
 };
-const snapshot = () => {
-  const e = estadoAbierto();
+const snapshot = (l: ReturnType<typeof useIdioma>) => () => {
+  const e = estadoAbierto(l);
   return `${e.abierto ? 1 : 0}|${e.texto}`;
 };
 
 /** "● Abierto hasta las 20:30" en directo, con la hora de Valencia. */
 export default function EstadoAbierto({ className = '', grande = false }: { className?: string; grande?: boolean }) {
-  const snap = useSyncExternalStore(subscribe, snapshot, () => '');
+  const l = useIdioma();
+  const snap = useSyncExternalStore(subscribe, snapshot(l), () => '');
   if (!snap) return <span className={`inline-block h-5 ${className}`} aria-hidden="true" />;
   const [abierto, texto] = snap.split('|');
   return (

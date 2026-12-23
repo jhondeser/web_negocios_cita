@@ -1,5 +1,7 @@
 import { NEGOCIO } from '@config/negocio';
 import { SECTORES } from '@config/sectores';
+import type { Idioma } from '@config/tipos';
+import { tx } from './i18n';
 
 const DIA_SCHEMA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -8,7 +10,7 @@ const DIA_SCHEMA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Fri
  * dirección, coordenadas, horario y catálogo de servicios con precio.
  * Sin aggregateRating a propósito (Google no admite reseñas auto-publicadas por el propio negocio).
  */
-export function schemaNegocio() {
+export function schemaNegocio(l: Idioma) {
   const n = NEGOCIO;
   const d = n.direccion;
   const redes = [n.contacto.instagram, n.contacto.tiktok, n.contacto.facebook].filter(Boolean);
@@ -17,8 +19,9 @@ export function schemaNegocio() {
     '@type': SECTORES[n.sector].schema,
     '@id': `${n.url}/#negocio`,
     name: n.nombre,
-    description: n.descripcion,
-    url: n.url,
+    description: tx(n.descripcion, l),
+    url: `${n.url}/${l}`,
+    inLanguage: l,
     image: `${n.url}/opengraph-image`,
     ...(n.logo && { logo: `${n.url}${n.logo.src}` }),
     telephone: n.contacto.telefono,
@@ -49,10 +52,10 @@ export function schemaNegocio() {
     }),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servicios',
+      name: l === 'en' ? 'Services' : 'Servicios',
       itemListElement: n.servicios.map((s) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.nombre, ...(s.descripcion && { description: s.descripcion }) },
+        itemOffered: { '@type': 'Service', name: tx(s.nombre, l), ...(s.descripcion && { description: tx(s.descripcion, l) }) },
         ...(s.precio !== null && {
           priceSpecification: {
             '@type': s.desde ? 'PriceSpecification' : 'UnitPriceSpecification',

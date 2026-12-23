@@ -1,8 +1,8 @@
 import { ImageResponse } from 'next/og';
 import { NEGOCIO } from '@config/negocio';
-import { SECTORES } from '@config/sectores';
+import { IDIOMA_PRINCIPAL as L, sectorTx, tx } from '@/lib/i18n';
 
-export const alt = `${NEGOCIO.nombre} · ${SECTORES[NEGOCIO.sector].etiqueta}`;
+export const alt = `${NEGOCIO.nombre} · ${sectorTx(L).etiqueta}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -28,11 +28,11 @@ export default function OpengraphImage() {
           <div style={{ width: 54, height: 54, border: `3px solid ${c.acento}`, color: c.acento, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30 }}>
             {NEGOCIO.nombre.charAt(0)}
           </div>
-          {`${SECTORES[NEGOCIO.sector].etiqueta} · ${d.barrio ?? d.ciudad}`}
+          {`${sectorTx(L).etiqueta} · ${d.barrio ?? d.ciudad}`}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 110, fontWeight: 700, lineHeight: 1, letterSpacing: -3 }}>{NEGOCIO.nombre}</div>
-          <div style={{ fontSize: 44, color: c.acento, marginTop: 18 }}>{`${NEGOCIO.eslogan.linea} ${NEGOCIO.eslogan.acento}`}</div>
+          <div style={{ fontSize: 44, color: c.acento, marginTop: 18 }}>{`${tx(NEGOCIO.eslogan.linea, L)} ${tx(NEGOCIO.eslogan.acento, L)}`}</div>
         </div>
         <div style={{ display: 'flex', fontSize: 26, opacity: 0.75 }}>{`${d.calle} · ${d.ciudad} · Reserva por WhatsApp`}</div>
       </div>
