@@ -15,7 +15,16 @@ export type FuenteTitulos = 'instrument-serif' | 'bebas-neue' | 'oswald' | 'play
 export type FuenteTexto = 'inter' | 'dm-sans' | 'manrope';
 
 /** Foto en /public/negocio. Sin `src` se dibuja un visual generativo con los colores de la marca. */
-export type Foto = { src?: string; alt: string };
+export type Foto = {
+  src?: string;
+  alt: string;
+  /**
+   * Qué parte de la foto se ve cuando se recorta (CSS object-position), p. ej. '70% center'.
+   * Clave en la portada: una foto horizontal en un móvil vertical solo enseña ~30 % del ancho.
+   * Por defecto, el centro.
+   */
+  posicion?: string;
+};
 
 /** Tramo de apertura en hora local, "HH:MM". Cierre "00:00" = medianoche. */
 export type Tramo = { abre: string; cierra: string };

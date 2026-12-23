@@ -22,5 +22,16 @@ export default function Foto({
   grande?: boolean;
 }) {
   if (!foto?.src) return <Generativo semilla={semilla} etiqueta={foto?.alt} grande={grande} />;
-  return <Image src={foto.src} alt={foto.alt} fill sizes={sizes} priority={priority} quality={priority ? 75 : 60} className={className} />;
+  return (
+    <Image
+      src={foto.src}
+      alt={foto.alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      quality={priority ? 75 : 60}
+      className={className}
+      style={foto.posicion ? { objectPosition: foto.posicion } : undefined}
+    />
+  );
 }

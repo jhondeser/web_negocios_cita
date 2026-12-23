@@ -47,8 +47,12 @@ export const NEGOCIO: Negocio = {
   },
 
   hero: {
-    foto: { alt: 'Barbero haciendo un degradado con máquina en el sillón de Navaja Club' },
-    // foto: { src: '/negocio/hero.jpg', alt: '…' },   ← vertical (4:5) o cuadrada; recorte centrado en el sujeto
+    foto: {
+      src: '/negocio/hero.jpg',
+      alt: 'Barbero haciendo un degradado con máquina en el sillón de Navaja Club',
+      // En móvil solo se ve una franja vertical: 68 % deja dentro al barbero y la nuca del cliente
+      posicion: '78% center',
+    },
   },
 
   aviso: '', // p. ej. 'Del 24 al 26 de diciembre abrimos solo por la mañana'
